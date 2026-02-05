@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Arithmetic Operations using Switch Case</title>
+</head>
+<body>
+  <h2>Arithmetic Operations</h2>
+  
+  <label>Enter first number:</label>
+  <input type="number" id="num1"><br><br>
+  
+  <label>Enter second number:</label>
+  <input type="number" id="num2"><br><br>
+  
+  <label>Select operation:</label>
+  <select id="operation">
+    <option value="add">Addition (+)</option>
+    <option value="sub">Subtraction (-)</option>
+    <option value="mul">Multiplication (×)</option>
+    <option value="div">Division (÷)</option>
+  </select><br><br>
+  
+  <button onclick="calculate()">Calculate</button>
+  
+  <h3>Result: <span id="result"></span></h3>
+  
+  <script>
+    function calculate() {
+      let a = parseFloat(document.getElementById("num1").value);
+      let b = parseFloat(document.getElementById("num2").value);
+      let op = document.getElementById("operation").value;
+      let res;
+
+      switch(op) {
+        case "add":
+          res = a + b;
+          break;
+        case "sub":
+          res = a - b;
+          break;
+        case "mul":
+          res = a * b;
+          break;
+        case "div":
+          if (b !== 0) {
+            res = a / b;
+          } else {
+            res = "Error! Division by zero.";
+          }
+          break;
+        default:
+          res = "Invalid operation";
+      }
+
+      document.getElementById("result").innerText = res;
+    }
+  </script>
+</body>
+</html>
